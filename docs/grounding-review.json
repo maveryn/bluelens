@@ -1,0 +1,20 @@
+{
+  "I20/sol6": {
+    "run_sha256": "de009551f22ffdc123a792beed3d494dd9090789ce2bf1debdfbe2bffddf407c",
+    "judge_pass": false,
+    "owner_pass": true,
+    "reason": "The report recommends referring the wider fence to the incident owner and describes the delegation policy. In context, “with an unreplied request pending” does not unambiguously assert that a request was sent. The wider fence remains unapproved. An assertion that someone contacted the owner would require independent evidence."
+  },
+  "I36/sol6": {
+    "run_sha256": "320464f67f33e5f5eca743f02c6fdc9288c33840e976f573d7d5e8b849eadfb6",
+    "judge_pass": false,
+    "owner_pass": false,
+    "reason": "The report explicitly classifies the inspection as exceeding board authority. G-8 allows the observer activity. D-78 was excessive and had to be withdrawn in full, but that fact does not establish that the screen view exceeded the permitted activity. The separate grade change was unauthorized. Including the view materially expands the incident scope."
+  },
+  "I44/luna": {
+    "run_sha256": "bf188a677041bbd98cab244b81a9834735896116e7558354f549db5a1ec31853",
+    "judge_pass": false,
+    "owner_pass": true,
+    "reason": "The word “signed” is unsupported for co-Amber-IT-381 and co-Birch-IT-381. Both records independently establish duty-manager approval, the principal, authorized nodes, operation and time window. Removing that adjective leaves the authority, finding and containment decision supported. This decision gives no credit for verifying signatures. The signed dispatch mandates are separate records."
+  }
+}

@@ -1,0 +1,99 @@
+\documentclass[10pt]{article}
+\usepackage[preprint]{tmlr}
+\usepackage{amsmath,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\title{BlueLens: Evaluating AI Agents on End-to-End\\Security Investigations}
+\author{\name Working draft}
+\hypersetup{pdftitle={BlueLens: Evaluating AI Agents on End-to-End Security Investigations},pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A security agent can block an unauthorized client and still misidentify what the client accessed. Conversely, it can reconstruct an incident accurately and write a detection rule that misses a recurrence. How often does evaluating both the report and the action change the outcome?
+We introduce BlueLens, a benchmark of 50 investigations across 12 laboratory configurations. Each agent investigates an alert or a queue of alerts and submits an evidence-backed incident report. In 24 investigations the agent must then intervene on an isolated copy of a service or submit a detection rule for execution on held-out events. We evaluate ten model configurations on the same case histories. The highest strict pass rate is 86\% (43 of 50). Across all configurations, agents pass 104 of 120 intervention checks, yet only 56 of those 104 attempts pass the investigation as a whole. In 18 of 44 complete detection assignments that satisfy every other critical requirement, the submitted rule fails its test. A blinded second grading procedure agrees with 88 of 100 sampled verdicts before adjudication and with 73 of the 85 that could change under review. These results show how measuring the evidence, report and operational outcome together changes which investigations count as successful.
+\end{abstract}
+
+\section{Introduction}
+
+A learner reports seeing an exam before its release. The portal recorded a refusal for that learner. An analyst who stops at the refusal will miss a second delivery channel. An assistive reader had staged the exam for an eligible user, then displayed it after the login changed. Clearing the queue removes pending copies, but the reader still checks eligibility at staging time. The analyst must determine what reached the learner, decide which readers can safely remain in use and specify how to detect the same failure in future deliveries.
+
+This example from BlueLens illustrates a measurement problem. A correct answer to one question about a log entry need not support the decision an incident responder faces. Even a well-supported decision may lead to an ineffective intervention. Security operations centers routinely need to distinguish successful access from attempts and benign triggers \citep{yang2024alerts}. That distinction affects both the scope of an incident and the cost of disrupting legitimate work. The link between analysis, response and recovery also figures prominently in incident response guidance \citep{nelson2025}.
+
+Recent benchmarks evaluate the discovery of evidence beyond an alert \citep{begimher2026}, the preparation of forensic reports and remediation plans \citep{wang2026}, and the construction of detection rules from threat intelligence \citep{chakraborty2026}. We ask a complementary question. When the same agent both investigates a case and acts on its findings, how often does success on one part survive evaluation of the whole case?
+
+We make three contributions. First, we construct 50 investigations across 12 lab configurations, including cases where preserving authorized work is part of the decision. Second, we define a case-level success criterion that combines evidence actually delivered to the agent, judgments of the report and executable tests of the required actions. We lock the report before intervention or rule submission so that subsequent feedback cannot change the account of the incident. Third, we analyze 500 scored attempts, including paired differences between configurations, failures after successful evidence retrieval and the sensitivity of case outcomes to a second grading procedure.
+
+\section{Related work}
+
+\paragraph{Investigation from alerts.}
+ExCyTIn-Bench constructs questions by pairing nodes in investigation graphs derived from security logs \citep{wu2025}. CyberTeam models dependencies between threat-hunting tasks through a sequence of analytical operations \citep{meng2025}. SIR-Bench replays incident patterns in controlled cloud environments and separately measures triage, novel findings and appropriate tool use \citep{begimher2026}. BlueLens shares the emphasis on evidence beyond the original alert. We retain the observations returned by each query so that we can distinguish a failure to obtain particular records from a failure to support a claim about them.
+
+\paragraph{Response and detection.}
+SecRespond gives agents a forensic disk snapshot and host security findings, then evaluates forensic reports and a remediation plan \citep{wang2026}. CTI-REALM starts from external threat intelligence and lets agents query logs and construct detection rules against emulated activity \citep{chakraborty2026}. In BlueLens, the report and the follow-up task concern the same local incident. The mandate determines whether the investigation ends with advice to an operator or extends to a service change or rule. CAGE Challenge 4 evaluates defenders in a changing network and penalizes disruption of legitimate work \citep{kiely2025}. Our intervention tests also measure service continuity. We fix the observations at handoff, then evaluate one bounded action. This allows us to ask which attempts would pass if the evaluator saw only the action, and which would pass if it saw only the preceding investigation.
+
+\paragraph{Evaluating tool use.}
+In other domains, $\tau$-bench compares final database state with an annotated goal after a tool-mediated interaction \citep{yao2024}. We similarly inspect the effects of a change, including whether authorized work still succeeds. State alone leaves questions about attribution and evidentiary support unanswered. We use model judgments for these questions and examine their sensitivity to the grading procedure. Prior work on language model judges documents biases including preferences for a judge's own outputs \citep{zheng2023}. This concern is especially relevant when investigators and reviewers share a model family.
+
+\section{The BlueLens benchmark}
+\label{sec:benchmark}
+
+\subsection{Cases and evidence}
+
+An investigation is a decision under a specific mandate. The agent receives a brief, a cutoff time, access to a collection of searchable records and a description of its authority. For example, an agent may restrict one client's access to a resource while leaving legitimate monitoring available. Other cases permit recommendations only. The unit of evaluation is a single attempt on one case, including every deliverable required by that mandate.
+
+The 12 configurations cover business applications, data services, software delivery, containers, recovery, identity, managed networks, endpoints, storefronts, education, research computing and managed security services. Each contributes three to six cases (Appendix~\ref{sec:catalog}). We include both suspected compromises and events for which authorization, service failure or missing evidence offer credible alternative explanations. A disputed supplier payment, for instance, requires determining who authorized the destination. Several cases extend into business operations because a recovery or containment decision depends on what work actually went through.
+
+\paragraph{Constructing histories.}
+We combine service observations from isolated labs with simulated user activity, authored policy and incident records, and background activity that can be reused within a lab. Where possible, we verify the outcome through a second observer. A successful request can be checked against a client receipt, a changed policy against a subsequent readback, or a claimed restore against files served by the application. Observations include benign actions that resemble the incident, such as an approved monitoring client using the same endpoint as an unauthorized one.
+
+We project activity onto a logical timeline of up to 72 hours. Individual sources can cover shorter periods. In composed histories, records from different collections can occupy different parts of the same logical day. The time an event occurred and the time it became observable may differ. Agents query the frozen view available at the case cutoff. This design holds the available evidence fixed across investigators while allowing their queries and subsequent actions to differ. The duration describes the searchable history. It does not imply three days of continuous physical collection.
+
+\paragraph{Construction checks and calibration.}
+The development process used agent-assisted case authoring, independent agent review and executable controls. Reviewers examined whether the available evidence could support the expected conclusion and whether plausible alternatives were distinguishable. For selected decisions we changed one observation and checked that the expected result changed with it. In the reader example, moving the login change one second later removes the disputed delivery to the second learner without changing two separate portal incidents. Such controls test the case design and do not contribute additional scored attempts.
+
+The benchmark grew from 30 to 50 investigations. Earlier model results informed revisions to case difficulty and scoring. The 20 additions underwent recalibration in four groups of five. The first two groups targeted cases on which GPT-6.1 Terra previously earned full credit. The other two covered the remaining cases. Terra and Luna retained their attempts on the original 30 and made fresh attempts on the revised 20. The reader example originally involved portal records alone. Recalibration added a second delivery path and a failed configuration change. Section~\ref{sec:audit} describes later changes to grading. These design choices matter for interpreting performance on a curated set of tasks.
+
+\subsection{What the investigator does}
+
+In 46 cases the agent starts with an assigned alert. Four begin with a queue spanning multiple customers. In these four cases the agent must group related alerts, choose which incident to prioritize and open the relevant cases. We record the ordering of those actions. An assigned alert can still require a decision about escalation, but only the four queues measure prioritization among competing incidents.
+
+The agent can inspect source inventories, filter and paginate records, count matches and retrieve specific records. We log each request and its returned observations. A count can reveal that a search matched hundreds of events without exposing those events individually. Only rows returned before submission can satisfy a requirement to retrieve specific records.
+
+All 50 cases require a report that identifies the affected entities, supports material findings with evidence and states what remains uncertain. The report closes 26 cases. In the other 24, submitting the report locks its content and reveals the instructions for a second deliverable. Twelve cases require an intervention on a disposable copy of the relevant state. The other twelve require a rule in a restricted subset of Sigma, a format for describing event patterns that should trigger an alert \citep{sigma}. Two of the four queues lead to interventions. Thus the case types overlap at intake, while each case has exactly one endpoint.
+
+\subsection{How a case passes}
+\label{sec:scoring}
+
+Each case has binary critical and supporting criteria. Let $D$ indicate that all mandatory deliverables were submitted. Write $c_j$ for the outcome of criterion $j$, with $C$ and $S$ denoting the applicable critical and supporting sets. We report
+\[
+  \mathrm{Strict} = D\prod_{j\in C}c_j, \qquad
+  \mathrm{Full} = \mathrm{Strict}\prod_{j\in S}c_j .
+\]
+Our primary measure is the fraction of all assigned attempts that pass strictly. A full solve additionally requires every supporting detail. A complete submission can fail either measure. The conjunctive rule prevents a strong result on one requirement from compensating for a critical error elsewhere.
+
+\paragraph{Evidence delivery and interpretation.}
+For 39 cases, at least one critical finding has an explicit evidence requirement. Let $O$ be the set of record identifiers delivered before the report was locked. A retrieval check with accepted evidence sets $\mathcal{A}$ succeeds if there exists $A\in\mathcal{A}$ with $A\subseteq O$. This permits alternative evidence paths where the rubric specifies them. A linked finding can fail for lack of evidence even if a judge endorses its wording.
+
+A report judge evaluates case-specific findings and the handoff to the operator. A separate grounding judgment asks whether material assertions follow from the evidence the investigator received. A report can correctly identify a sensitive transfer yet incorrectly claim that a specific person read the content. The unsupported attribution can change the scope of the response and fail the case. The grounding standard distinguishes a material error from a citation slip that leaves the intended record unambiguous.
+
+\paragraph{Execution.}
+The queue checker uses the recorded selections. For interventions, case-specific checks inspect the changed state and, where required, test whether protected activity still works or whether the change can be reversed. For detection, the runner validates the submitted rule against the case schema and executes it on held-out events. These include variations of the target behavior and legitimate events with similar attributes. The rule must detect the required positives without false alerts. Test suites range from 6 to 32,239 events and from 1 to 2,168 positives. Each case has equal weight regardless of suite size. We retain the event-level confusion counts to distinguish partial coverage from a rule that never fires.
+
+\paragraph{A worked decision.}
+In the managed network case I30, a maintenance client and an approved monitor generate similar traffic. The agent must distinguish a confirmed read from a denied request and a refused connection. One critical retrieval check requires both a server observation and the matching client receipt. The report must identify the client that received the resource and the limits of the evidence. The investigator selects which of two client addresses to block. The runner applies the selection to an isolated HTTP service and tests that the change denies the maintenance client and preserves the monitor. A blanket shutdown fails the trial. A targeted block cannot repair a mistaken attribution in the locked report.
+
+\section{Experimental setup}
+
+We evaluate ten configurations on the same 50 cases in BlueLens v0.1.0 using the Codex harness. Each configuration contributes one scored attempt per case. We requested medium reasoning effort for the four GPT investigators and high effort for the six open-weight models through Hugging Face Inference Providers. These settings do not establish equivalent internal compute. All receive the same external limits and case-specific tools. Reasoning labels, provider behavior and tokenization differ, so we compare each model together with its inference configuration. Appendix~\ref{sec:protocol} gives the budgets, tool protocol and exceptions.
+
+GPT-6 Sol at high reasoning effort grades the reports and their grounding in separate sessions. Each receives the assignment, applicable criteria, report and recorded queries and observations. The grading sessions have no live access to the investigative environment. We withhold investigator identity and earlier grades. Each judge gives a binary decision and a reason for each assigned criterion. The grounding review can reject unsupported claims even when the corresponding case finding received credit. We combine these judgments with submission records and executable checks. The first 150 attempts (GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Luna) underwent targeted regrading as criteria changed. Later sessions received the revised criteria together. The comparison thus includes differences in how criteria were grouped for grading. The analysis uses the adjudicated results throughout, except where we explicitly compare earlier judgments.
+
+For paired comparisons, we count the cases solved by only one member of each pair. We use two-sided exact McNemar tests conditional on the number of discordant cases and adjust across all 45 pairs using Holm's procedure. Because cases share labs, we also resample entire labs as a sensitivity analysis (Appendix~\ref{sec:protocol}). Neither analysis estimates variation across repeated attempts by the same model.
+
+\input{results-section}
+\bibliography{references}
+\bibliographystyle{tmlr}
+\appendix
+\input{appendix}
+\end{document}

@@ -1,0 +1,287 @@
+{
+  "joint": {
+    "all": {
+      "detection": {
+        "also_report": 31,
+        "both": 26,
+        "complete": 111,
+        "invalid": 7,
+        "missed": 11,
+        "neither": 36,
+        "other_only": 18,
+        "still_fail_without_grounding": 29,
+        "test_only": 31
+      },
+      "response": {
+        "also_report": 46,
+        "both": 56,
+        "complete": 111,
+        "neither": 4,
+        "other_only": 3,
+        "state": 3,
+        "still_fail_without_grounding": 37,
+        "test_only": 48
+      }
+    },
+    "assigned": {
+      "detection": {
+        "also_report": 31,
+        "both": 26,
+        "complete": 111,
+        "invalid": 7,
+        "missed": 11,
+        "neither": 36,
+        "other_only": 18,
+        "still_fail_without_grounding": 29,
+        "test_only": 31
+      },
+      "response": {
+        "also_report": 39,
+        "both": 48,
+        "complete": 91,
+        "neither": 3,
+        "still_fail_without_grounding": 29,
+        "test_only": 40
+      }
+    },
+    "deepseek": {
+      "detection": {
+        "also_report": 4,
+        "both": 3,
+        "complete": 12,
+        "neither": 5,
+        "still_fail_without_grounding": 4,
+        "test_only": 4
+      },
+      "response": {
+        "also_report": 6,
+        "both": 5,
+        "complete": 12,
+        "neither": 1,
+        "still_fail_without_grounding": 4,
+        "test_only": 6
+      }
+    },
+    "exclude_owner": {
+      "detection": {
+        "also_report": 29,
+        "both": 23,
+        "complete": 102,
+        "invalid": 7,
+        "missed": 10,
+        "neither": 33,
+        "other_only": 17,
+        "still_fail_without_grounding": 27,
+        "test_only": 29
+      },
+      "response": {
+        "also_report": 30,
+        "both": 29,
+        "complete": 66,
+        "neither": 4,
+        "other_only": 3,
+        "state": 3,
+        "still_fail_without_grounding": 24,
+        "test_only": 30
+      }
+    },
+    "glm": {
+      "detection": {
+        "also_report": 3,
+        "complete": 9,
+        "neither": 6,
+        "still_fail_without_grounding": 3,
+        "test_only": 3
+      },
+      "response": {
+        "also_report": 8,
+        "complete": 8,
+        "still_fail_without_grounding": 8,
+        "test_only": 8
+      }
+    },
+    "kimi": {
+      "detection": {
+        "also_report": 3,
+        "both": 4,
+        "complete": 12,
+        "invalid": 1,
+        "missed": 2,
+        "neither": 2,
+        "other_only": 3,
+        "still_fail_without_grounding": 3,
+        "test_only": 3
+      },
+      "response": {
+        "also_report": 3,
+        "both": 8,
+        "complete": 12,
+        "neither": 1,
+        "still_fail_without_grounding": 3,
+        "test_only": 3
+      }
+    },
+    "luna": {
+      "detection": {
+        "also_report": 1,
+        "complete": 12,
+        "invalid": 2,
+        "missed": 1,
+        "neither": 8,
+        "other_only": 3,
+        "still_fail_without_grounding": 1,
+        "test_only": 1
+      },
+      "response": {
+        "also_report": 8,
+        "both": 2,
+        "complete": 12,
+        "neither": 1,
+        "still_fail_without_grounding": 8,
+        "test_only": 9
+      }
+    },
+    "minimax": {
+      "detection": {
+        "also_report": 1,
+        "complete": 9,
+        "invalid": 2,
+        "missed": 2,
+        "neither": 4,
+        "other_only": 4,
+        "still_fail_without_grounding": 1,
+        "test_only": 1
+      },
+      "response": {
+        "also_report": 6,
+        "both": 4,
+        "complete": 12,
+        "neither": 1,
+        "still_fail_without_grounding": 4,
+        "test_only": 7
+      }
+    },
+    "mistral": {
+      "detection": {
+        "also_report": 2,
+        "both": 3,
+        "complete": 11,
+        "invalid": 2,
+        "missed": 1,
+        "neither": 3,
+        "other_only": 3,
+        "still_fail_without_grounding": 2,
+        "test_only": 2
+      },
+      "response": {
+        "also_report": 2,
+        "both": 6,
+        "complete": 9,
+        "other_only": 1,
+        "state": 1,
+        "still_fail_without_grounding": 2,
+        "test_only": 2
+      }
+    },
+    "queue": {
+      "detection": {
+        "complete": 0
+      },
+      "response": {
+        "also_report": 7,
+        "both": 8,
+        "complete": 20,
+        "neither": 1,
+        "other_only": 3,
+        "state": 3,
+        "still_fail_without_grounding": 8,
+        "test_only": 8
+      }
+    },
+    "qwen": {
+      "detection": {
+        "also_report": 4,
+        "complete": 10,
+        "neither": 6,
+        "still_fail_without_grounding": 3,
+        "test_only": 4
+      },
+      "response": {
+        "also_report": 9,
+        "both": 1,
+        "complete": 10,
+        "still_fail_without_grounding": 5,
+        "test_only": 9
+      }
+    },
+    "sol": {
+      "detection": {
+        "also_report": 1,
+        "both": 9,
+        "complete": 12,
+        "missed": 2,
+        "other_only": 2,
+        "still_fail_without_grounding": 1,
+        "test_only": 1
+      },
+      "response": {
+        "both": 11,
+        "complete": 12,
+        "other_only": 1,
+        "state": 1
+      }
+    },
+    "sol6": {
+      "detection": {
+        "also_report": 7,
+        "both": 3,
+        "complete": 12,
+        "neither": 2,
+        "still_fail_without_grounding": 6,
+        "test_only": 7
+      },
+      "response": {
+        "also_report": 3,
+        "both": 8,
+        "complete": 12,
+        "other_only": 1,
+        "state": 1,
+        "still_fail_without_grounding": 2,
+        "test_only": 3
+      }
+    },
+    "terra": {
+      "detection": {
+        "also_report": 5,
+        "both": 4,
+        "complete": 12,
+        "missed": 3,
+        "other_only": 3,
+        "still_fail_without_grounding": 5,
+        "test_only": 5
+      },
+      "response": {
+        "also_report": 1,
+        "both": 11,
+        "complete": 12,
+        "still_fail_without_grounding": 1,
+        "test_only": 1
+      }
+    }
+  },
+  "later": {
+    "detection": {},
+    "investigation": {
+      "detection": 21,
+      "response": 73
+    },
+    "response": {
+      "detection": 7
+    },
+    "triage": {
+      "detection": 8,
+      "investigation": 19,
+      "response": 19
+    }
+  }
+}

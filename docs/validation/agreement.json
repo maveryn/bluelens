@@ -1,0 +1,65 @@
+{
+  "strict": {
+    "agreement": 0.88,
+    "both_fail": 52,
+    "both_pass": 36,
+    "fail_to_pass": 3,
+    "kappa": 0.754601,
+    "n": 100,
+    "pass_to_fail": 9
+  },
+  "weighted": {
+    "agreement": 0.902128,
+    "both_fail": 246.55,
+    "both_pass": 177.45,
+    "fail_to_pass": 16.45,
+    "kappa": 0.80009,
+    "n": 470,
+    "pass_to_fail": 29.55
+  },
+  "grounding": {
+    "agreement": 0.8,
+    "both_fail": 24,
+    "both_pass": 56,
+    "fail_to_pass": 2,
+    "kappa": 0.566724,
+    "n": 100,
+    "pass_to_fail": 18
+  },
+  "semantic": {
+    "agreement": 0.944694,
+    "both_fail": 78,
+    "both_pass": 554,
+    "fail_to_pass": 13,
+    "kappa": 0.776098,
+    "n": 669,
+    "pass_to_fail": 24
+  },
+  "other": {
+    "agreement": 0.970123,
+    "both_fail": 54,
+    "both_pass": 498,
+    "fail_to_pass": 11,
+    "kappa": 0.847248,
+    "n": 569,
+    "pass_to_fail": 6
+  },
+  "eligible": {
+    "agreement": 0.858824,
+    "both_fail": 37,
+    "both_pass": 36,
+    "fail_to_pass": 3,
+    "kappa": 0.719008,
+    "n": 85,
+    "pass_to_fail": 9
+  },
+  "excluding_owner": {
+    "agreement": 0.876289,
+    "both_fail": 51,
+    "both_pass": 34,
+    "fail_to_pass": 3,
+    "kappa": 0.74574,
+    "n": 97,
+    "pass_to_fail": 9
+  }
+}

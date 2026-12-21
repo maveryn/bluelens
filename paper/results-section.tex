@@ -1,0 +1,110 @@
+\section{Results}
+
+\begin{table}[t]
+\centering
+\caption{Outcomes in 50 cases. The last three columns count successful checks regardless of the report verdict. Bold marks column maxima including ties.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Investigator & Strict pass & Full & Complete & Queue /4 & Action /12 & Sigma /12 \\
+\midrule
+\input{results}
+\end{tabular}
+\end{table}
+
+\subsection{How often do agents complete an investigation successfully?}
+
+GPT-6.1 Sol passes 43 of 50 cases (86\%), including 42 full solves (Table~\ref{tab:main}). Kimi K3.1 Pro has the highest observed pass rate among the six open-weight configurations at 27 of 50 (54\%). Across all configurations, 470 attempts produce a report and 466 produce every required submission. Of the 500 attempts, 207 pass strictly (41.4\%) and 183 earn a full solve (36.6\%). Supporting criteria thus distinguish 24 otherwise successful attempts.
+
+GPT-6.1 Sol leads each runner-up by 22 percentage points, with 14 wins and three losses in each pairing. Both comparisons yield $p=0.0127$ before adjustment and $p=0.229$ after adjustment. The comparison with Kimi has 18 wins and two losses ($p=0.0105$ after adjustment). These tests treat cases as independent and are exploratory given the shared configurations and deliberate case selection.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cases.pdf}
+\caption{Outcomes grouped by final deliverable. Column numbers identify cases in Appendix~\ref{sec:catalog}. Incomplete submissions always fail.}
+\label{fig:matrix}
+\end{figure}
+
+\paragraph{Equal totals can hide different investigations.}
+GPT-6 Sol and GPT-6.1 Terra each pass 32 cases. They share 24 successes and each solves eight cases the other misses. DeepSeek and Mistral each pass 21, with only 11 common successes (Figure~\ref{fig:matrix}). Their delivery records also differ. DeepSeek submits every required item in all 50 attempts. Seven Mistral attempts terminate on malformed report calls. Restricting the comparison to submitted reports would remove different cases from each model's evaluation.
+
+All ten configurations fail I17, I19 and I37. In I17, investigators propose testing whether a retired credential stops working and its successor still works, but none specifies how to verify continued access for both protected services. Kimi, for example, proposes testing the diagnostic service while omitting the workforce access check. In I19 all ten miss the verification plan, although eight also miss an earlier investigation requirement.
+
+\subsection{How often do component and case outcomes disagree?}
+\label{sec:components}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/components.pdf}
+\caption{Executable checks and case outcomes on the same attempts. Bar lengths show proportions within each row. Labels give counts. Queue priority applies to 40 attempts, including 20 that also require an intervention. Each other row covers 120 attempts.}
+\label{fig:components}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\caption{Matched outcomes among complete attempts. The test checks the intervention or rule. Other requirements cover report findings, grounding, evidence and applicable queue decisions. Only attempts passing both receive a strict pass.}
+\label{tab:joint}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Endpoint & Both & Test only & Other requirements only & Neither & Total \\
+\midrule
+\input{joint}
+\end{tabular}
+\end{table}
+
+Across all starts, agents pass 125 of 260 report-only cases, 56 of 120 intervention cases and 26 of 120 detection cases. They correctly prioritize 32 of 40 queues and pass 19 of those cases overall (Figure~\ref{fig:components}). These groups differ in objectives. To isolate what the final test contributes to scoring, we compare outcomes on the same completed submissions (Table~\ref{tab:joint}). Nine incomplete intervention assignments and nine missing rules remain failures in the main evaluation.
+
+\paragraph{Acting successfully despite a failed investigation.}
+Agents satisfy the intervention checks in 104 of 120 attempts. Of those 104, 48 fail the case. A report judgment or grounding fails in 46 of the 48. The remaining two miss evidence retrieval and queue priority, respectively. In I49 GPT-6 Luna restores the requested files and passes the rollback check. Its handoff omits a duplicate-booking check and attributes allocation identifiers to a document that specifies only quantities. These errors affect whether dispatch can safely resume. The association varies across configurations. Among successful interventions GPT-6.1 Sol passes 11 of 11 cases overall, Luna passes two of 11 and GLM passes none of eight.
+
+\paragraph{A successful investigation followed by a failed test.}
+Among 59 complete interventions meeting the other requirements, three fail the state check. All occur on I45. The agents disable both the affected connector and an authorized standby. Rollback restores the standby after the disruption. In detection, 18 of 44 otherwise successful submissions fail the rule test across eight cases. Seven fail validation and 11 execute but miss the behavioral target. These contrasts hold the submissions fixed. They cannot predict how an agent would allocate effort if it knew the evaluator would omit a test.
+
+\paragraph{A correct incident account can yield an incomplete detector.}
+In I37, GPT-6.1 Sol identifies three premature deliveries across the portal and the assistive reader. Its report satisfies every critical finding. The rule subsequently flags 640 of 702 unauthorized test events and none of the 8,884 legitimate ones. The missing 62 events all involve an approved preview that returns the full paper. Preview permission covers metadata only. All eight submitted rules miss those same 62 events on replay. The four GPT rules, DeepSeek and Mistral miss exactly this set. Kimi misses eight further positives and GLM misses 184 more. The 62 rows are variants of one policy distinction (Appendix~\ref{sec:catalog}), separate from the three deliveries in the incident.
+
+Of the 120 detection assignments, nine lack a rule, 25 fail validation and 29 execute but fail the behavioral test. Among these 29, four miss every positive, 23 detect some positives and two detect all positives but also raise false alerts. In total, 24 of the 29 raise no false alerts. Evaluating only false alarms would conceal substantial gaps in coverage.
+
+\subsection{Where do unsuccessful attempts fall short?}
+
+\paragraph{Tool delivery.}
+Of 293 failures, 34 lack a required submission. Thirty lack a report and four lack a rule after report submission. In 27 of these 34 attempts a call is rejected before delivery. The remaining seven stop at a resource limit or end early. A returned tool error has different consequences. Across 16,297 delivered calls, 83 return explicit errors in 37 attempts. Of those attempts, 35 still submit every required item and ten pass. In I26, GPT-6 Sol recovers from 18 consecutive count-query errors and passes. Combining these two kinds of errors would obscure whether the agent had an opportunity to recover.
+
+\paragraph{Failure after submission.}
+For the remaining 259 failures we assign each attempt to its first failed critical stage in rubric order. Investigation accounts for 161, response for 53, triage for 27 and detection for 18. These are categories of requirements. Response includes written recommendations even when the agent lacks permission to change state. Of the 259, 116 fail in multiple stages. Among the 161 investigation-first failures, 73 also miss a response requirement and 21 fail at detection. These groups overlap. Rubric order cannot locate the first reasoning error in time.
+
+\paragraph{Receiving evidence versus using it.}
+Of 470 reports, 366 come from the 39 cases with explicit retrieval requirements. Agents satisfy 976 of 996 individual retrieval checks. In 350 reports they satisfy every such check, yet 183 of the 350 fail overall. Among these 183, 99 fail grounding, 140 fail another critical report judgment and 73 fail both. The remaining 17 fail an executable check. Receiving the specified records establishes that the agent had access to those facts. It leaves open whether the agent interpreted them correctly or found evidence for additional claims it chose to make.
+
+Across the broader set of 470 reports, 142 fail grounding. In 30 complete attempts grounding is the only failed critical requirement. Waiving it everywhere would still leave 37 of 104 successful interventions and 29 of 57 successful rules failing overall.
+
+\section{How stable are the grades?}
+\label{sec:audit}
+
+\paragraph{Blinded second review.}
+We sampled ten submitted reports per configuration from the results before adjudication, covering 41 cases. We sought five passes and five failures per configuration where available. Qwen contributed four passes and GLM one. We included three reports with prior owner decisions by design. Two earlier grounding failures had been reversed on I20 and I44. The failure on I36 had been upheld. The resulting sample contains 45 passes and 55 failures. A fresh GPT-6.1 Sol session at high reasoning effort assessed each report without the investigator identity, prior votes, owner rulings, final outcome, hidden answer key or subsequent execution results. It assessed grounding and the other critical findings together. We held submission and executable checks fixed. The procedure varies both the judge and the way judgments are collected.
+
+\paragraph{Agreement.}
+The second procedure agrees with 88 of 100 original strict decisions (Cohen's $\kappa=0.755$). It would reject nine original passes and accept three original failures. Fifteen reports already fail a fixed prerequisite. Among the 85 whose outcome could change, the procedures agree on 73 ($\kappa=0.719$). Grounding agrees in 80 of 100 reports ($\kappa=0.567$), compared with 552 of 569 other comparable critical report judgments. One additional judgment is masked by a missing evidence requirement. All nine challenged passes involve grounding. For example, a terminal recorded a byte count during a transfer, while a later acquisition supplied a digest. The later digest alone cannot substantiate a claim that the recipient verified it at delivery.
+
+\paragraph{Adjudication and revision.}
+The benchmark owner reviewed the 12 disputed strict decisions and changed seven. Two cases warranted changes to critical criteria across configurations. We separately added supporting precision checks for I23, I30 and I32. In I22, an analyst can distinguish a policy denial from a processing failure using transaction records. Observing that the two error messages have identical digests became supporting evidence. In I46, the revised rubric separates verifying the corrected fallback configuration from recommending a test of actual message delivery. The latter earns supporting credit. We reapplied the affected criteria to archived submissions, preserving earlier judgments and execution receipts. This changed one additional strict decision outside the sample.
+
+Four attempts gained a pass and four lost one. The aggregate remained at 207, while full solves fell from 190 to 183. The agreement figures describe judgments before adjudication. They measure consistency between related grading procedures on a stratified sample. They do not estimate accuracy against independent expert labels.
+
+\section{Limitations and broader impact}
+
+\paragraph{Lab evidence and task selection.}
+The cases represent selected decisions in controlled environments. They do not sample the incidence or prevalence of security events in production. A lab configuration can stand for one service boundary within an organization. Authored observations can determine the answer, and related cases may share background activity. Earlier evaluations influenced case selection, difficulty and some rubric revisions. These results characterize performance on the resulting collection. A prospective study could capture new incidents on independently operated networks, confirm the observed effects with service owners and freeze the criteria before collecting any model outputs.
+
+\paragraph{Evaluation scope.}
+Only four cases test queue priority. A frozen view cannot measure how an agent adapts as new alerts arrive or how its actions affect later investigations. A rule that passes all held-out events can still fail on a different stream. Each configuration has a single attempt per case. The shared model family among judges and some investigators, together with post hoc owner review, limits the strength of comparisons. Repeated attempts and an independent analyst review would address different sources of uncertainty.
+
+\paragraph{Operational risk.}
+A high score on a bounded intervention could encourage granting an agent broader authority than the trial supports. The service copies have limited actions and explicit preservation tests. They cannot represent every dependency a real change might disrupt. We use fictional identities and controlled records, restrict interventions to isolated state and report incomplete runs alongside successes. The results support evaluation of supervised investigation tools. They provide no deployment threshold for autonomous response.
+
+\section{Conclusion}
+
+BlueLens evaluates a security decision together with its evidentiary basis and, when required, its operational effect. The two directions of disagreement are consequential. Agents can restore the right files while giving unsafe reopening advice, or correctly trace a disclosure while missing an entire class of recurrences. Recording the evidence before the report is locked and testing the subsequent action independently makes both failures visible in the same investigation.

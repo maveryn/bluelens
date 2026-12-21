@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 312" width="920" height="312" role="img" aria-labelledby="title desc">
+  <title id="title">BlueLens investigation workflow</title>
+  <desc id="desc">46 investigations start with an assigned alert and four with a queue. All 50 require an evidence-backed report. 26 end there, 12 require a simulated response and 12 require a Sigma rule.</desc>
+  <defs>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#102d46}
+      .head{font-size:14px;font-weight:bold;letter-spacing:1.6px;fill:#105ca8}
+      .title{font-size:18px;font-weight:bold}
+      .body{font-size:15px;fill:#415b70}
+      .box{fill:white;stroke:#c8d9eb;stroke-width:1.5}
+      .number{font-size:21px;font-weight:bold;fill:#105ca8}
+      .count{fill:#e9f3ff}
+      .arrow{fill:none;stroke:#658eb5;stroke-width:2;marker-end:url(#tip)}
+    </style>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#658eb5"/></marker>
+  </defs>
+  <rect width="920" height="312" rx="16" fill="#f4f8fc"/>
+  <g text-anchor="middle" class="head">
+    <text x="144" y="34" class="head">CASE INTAKE</text>
+    <text x="450" y="34" class="head">INVESTIGATION</text>
+    <text x="765" y="34" class="head">FINAL REQUIREMENT</text>
+  </g>
+  <path class="arrow" d="M267 125H313"/>
+  <path class="arrow" d="M267 217H313"/>
+  <path class="arrow" d="M580 170H621"/>
+  <path class="arrow" d="M600 170V98Q600 89 609 89H621"/>
+  <path class="arrow" d="M600 170V242Q600 251 609 251H621"/>
+  <g transform="translate(20 85)">
+    <rect class="box" width="248" height="80" rx="11"/>
+    <rect class="count" x="13" y="17" width="46" height="46" rx="11"/>
+    <text class="number" x="36" y="47" text-anchor="middle">46</text>
+    <text class="title" x="71" y="34">Assigned alert</text>
+    <text class="body" x="71" y="56">Assess the incident</text>
+  </g>
+  <g transform="translate(20 177)">
+    <rect class="box" width="248" height="80" rx="11"/>
+    <rect class="count" x="13" y="17" width="46" height="46" rx="11"/>
+    <text class="number" x="36" y="47" text-anchor="middle">4</text>
+    <text class="title" x="71" y="34">Alert queue</text>
+    <text class="body" x="71" y="56">Group and prioritize</text>
+  </g>
+  <g transform="translate(318 65)">
+    <rect width="262" height="211" rx="13" fill="#103e6d"/>
+    <g fill="none" stroke="#a5d5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(112 18)">
+      <path d="M23 35H3V1H23L31 9V15M22 1V10H31M9 14H20M9 20H15M9 26H13"/>
+      <circle cx="26" cy="25" r="8"/><path d="m32 31 6 6"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="131" y="84" font-size="22" font-weight="bold" fill="white" style="fill:white">All 50 cases</text>
+      <text x="131" y="112" font-size="16" style="fill:white">Examine records</text>
+      <text x="131" y="135" font-size="16" style="fill:white">Determine impact</text>
+      <path d="M24 153H238" stroke="#4476a3"/>
+      <text x="131" y="182" font-size="15" font-weight="bold" style="fill:#c4e4ff">Submit report with citations</text>
+    </g>
+  </g>
+  <g transform="translate(626 54)">
+    <rect class="box" width="274" height="70" rx="11"/>
+    <text class="number" x="32" y="43" text-anchor="middle">26</text>
+    <text class="title" x="63" y="29">Report only</text>
+    <text class="body" x="63" y="51">Assess the findings</text>
+  </g>
+  <g transform="translate(626 135)">
+    <rect class="box" width="274" height="70" rx="11"/>
+    <text class="number" x="32" y="43" text-anchor="middle">12</text>
+    <text class="title" x="63" y="29">Simulated response</text>
+    <text class="body" x="63" y="51">Verify the resulting state</text>
+  </g>
+  <g transform="translate(626 216)">
+    <rect class="box" width="274" height="70" rx="11"/>
+    <text class="number" x="32" y="43" text-anchor="middle">12</text>
+    <text class="title" x="63" y="29">Sigma detection</text>
+    <text class="body" x="63" y="51">Test on held-out events</text>
+  </g>
+</svg>

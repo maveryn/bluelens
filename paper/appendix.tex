@@ -1,0 +1,59 @@
+\section{Case inventory and evidence provenance}
+\label{sec:catalog}
+
+Table~\ref{tab:labs} groups cases by their primary lab. The identifiers refer to the same investigations in Figure~\ref{fig:matrix} and the released outcomes. An intervention or rule always follows a locked report. A recommendation in a report-only case gives the agent no authority to modify the service.
+
+\begin{table}[ht]
+\centering\small
+\caption{Case identifiers by lab and final deliverable. All four managed security cases begin with a queue. Other cases start from an assigned alert.}
+\label{tab:labs}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Lab configuration & Report only & Intervention & Detection \\
+\midrule
+Business services & 01, 07, 11, 26 & --- & --- \\
+Data and metering & 02, 09 & --- & 18 \\
+Build and release & 27 & --- & 03, 16, 47 \\
+Container workloads & 12, 19, 24 & 04, 48 & 29 \\
+Recovery & 05, 06 & 21, 49 & --- \\
+Identity and mail & 08, 23 & --- & 17 \\
+Managed networks & 10, 13, 20, 22 & 30 & 50 \\
+Endpoint support & 14, 15, 25 & 28 & --- \\
+Hosted storefront & 32 & 33, 34 & 31 \\
+Training provider & 38 & 36 & 35, 37 \\
+Research workspace & 41 & 40 & 39, 42 \\
+Managed security & 43, 44 & 45, 46 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A mixed history.}
+In I37 the source inventory contains 94,152 rows. The capture supplied 94,115 and the remaining 37 were authored. Of these, 30 were added during calibration, including login assignments, staged jobs, independent reader receipts and configuration readbacks. They connect a refusal at the portal to a separate delivery at the reader. A count of captured rows would obscure the importance of the authored observations. The case establishes delivery to a session. It does not establish that a particular person read or shared the exam.
+
+\paragraph{Building the I37 detection test.}
+The held-out suite combines 1,234 captured portal episodes with 1,152 terminal scenarios, 6,912 reader scenarios and 288 full-paper previews. The original reference rule passed the first 9,298 events. A reviewer noticed that a learner authorized to preview metadata might instead receive a full exam. We added the preview cases before scoring. Of the 144 previews before opening, the initial rule caught 82 through other conditions and missed 62. The revised reference rule passes the expanded suite. The 62 shared misses therefore identify a single policy distinction that also challenged the benchmark authors.
+
+\paragraph{Separating request, receipt and authority.}
+In I30 the endpoints are local services in one network namespace. The client receipt and service response support one confirmed local read. They leave external disclosure unresolved. In I49, a verified restore establishes which files a team can retrieve. Whether dispatch may reopen also depends on the outstanding commitments of another team using the same docks. In each case the report must respect the boundary between an observable system event and a broader consequence.
+
+\section{Protocol details and sensitivity analyses}
+\label{sec:protocol}
+
+\paragraph{Budgets and routing.}
+The investigator has 60 tool calls, 20 minutes and one million observed tokens per case. Each call in a batch counts separately, including report submission and subsequent actions. The limits apply to the entire attempt. Each grading session has ten minutes and 250,000 observed tokens. Its only tool submits judgments and reasons. It can correct a malformed ballot within the session. The first valid ballot ends grading.
+
+The requested inference routes for the six high-effort configurations were Fireworks AI for Kimi, ModelRun for DeepSeek and MiniMax, Mistral for Mistral, Featherless AI for Qwen and Hyperbolic for GLM. The DeepSeek route uses the 1214 release. The Mistral preview was served under the NemoChonk-Flash-422B-A24B-Preview identifier. We retain the display names in the evaluation records throughout.
+
+\paragraph{Call serialization and exceptions.}
+The provider adapter serializes object-valued arguments as JSON strings where the harness requires a string. It supplies no missing fields and leaves malformed JSON untouched. This conversion affected 68 calls across 21 DeepSeek attempts and one MiniMax call. We restarted the initial six DeepSeek attempts as a group under the revised protocol and excluded the earlier attempts. Among the 27 scored rejections, 13 lacked a method, four lacked arguments, nine contained invalid JSON at report submission and one named an unavailable method. We cannot attribute these errors to the provider or model separately.
+
+We replaced four provider interruptions before submission. Kimi received HTTP 402 on I11 and I12, Qwen received HTTP 429 on I17 and GLM received HTTP 520 on I18. The replacement GLM attempt failed on a malformed call and counts in the results. A delivery failure prevented GPT-6 Sol from receiving three tool responses on I25. We excluded that attempt before grading and retained a fresh attempt. On I33, usage updates arrived after the judges had submitted their decisions for GPT-6.1 Sol. We retained the verdicts despite the reported token overrun. The experiments include valid failures, missing submissions and budget stops.
+
+\paragraph{Resampling and exclusions.}
+We draw 12 labs with replacement 20,000 times, retaining all cases in each drawn lab and using identical draws for all configurations. The statistic divides strict passes by the number of cases in each draw. The central 95\% range for GPT-6.1 Sol is 77.1--94.2\%. The corresponding ranges for GPT-6 Sol and GPT-6.1 Terra are 50.0--75.9\% and 52.1--75.9\%. With only 12 purposively chosen labs, these ranges describe sensitivity to composition. Excluding the 14 cases subject to owner review across both rounds of review leaves 36 cases. The three configurations above pass 29, 23 and 21 respectively. The leading configuration also remains first after excluding I33 alone. Excluding all 14 owner-reviewed cases, 30 of 59 successful interventions still fail overall. Among 40 complete rule assignments passing all other requirements, 17 still fail the rule test.
+
+\paragraph{Data availability.}
+The \href{https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/v0.1.0/v4}{versioned public data} contain the 500 case outcomes and 20 detailed replays from the four GPT investigators on I30, I37, I43, I44 and I49. The \href{https://maveryn.github.io/bluelens/}{interactive case viewer} presents the assignments, queries, reports and judgments for these examples. The outcome file supports recounting results and paired comparisons. The manuscript source includes a derived table of criterion categories for reproducing the joint analysis without report text or hidden event identifiers. Reconstructing every evidence check or rerunning the environments requires additional restricted records. The public examples are illustrative and were selected after evaluation.
+
+\paragraph{Use of AI systems.}
+Coding agents assisted with implementation, task and rubric construction, internal review, analysis and drafting. Model-based grading and the benchmark owner's adjudications are described in Section~\ref{sec:audit}. Internal agent reviews provide development checks and do not constitute validation by independent security practitioners.

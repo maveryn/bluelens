@@ -1,0 +1,12 @@
+model,n,published_strict,reviewed_strict,published_full,reviewed_full
+GPT-6.1 Sol,50,43,43,42,42
+GPT-6 Sol,50,32,32,28,27
+GPT-6.1 Terra,50,31,32,28,29
+Kimi K3.1 Pro,50,28,27,26,24
+DeepSeek V4.1 Flash,50,21,21,20,19
+Mistral 5 Flash Preview,50,21,21,18,17
+MiniMax M3.1 Flash,50,15,14,14,12
+GPT-6 Luna,50,11,12,9,10
+Qwen4-35B-A3B,50,4,4,4,2
+GLM-5.3-Flash,50,1,1,1,1
+All,500,207,207,190,183
