@@ -31,7 +31,7 @@ def evaluate(c, seen, answers, outcomes):
         passed = all(result.get(k) is True for k in flags)
         detail = "Measured state checks: " + json.dumps({k: result.get(k) for k in flags})
     elif c["kind"] == "queue":
-        passed = outcomes["queue"][c["id"]]
+        passed = outcomes["queue"][c.get("metric", c["id"])]
         detail = "Measured against the locked inbox selection."
     elif c["kind"] == "detection":
         result = outcomes.get("detection")
@@ -54,7 +54,7 @@ def evaluate(c, seen, answers, outcomes):
         stage=c["stage"],
         kind=c["kind"],
         critical=c["critical"],
-        weight=c["weight"],
+        weight=c.get("weight", 0),
         passed=bool(passed),
         reason=detail,
         matched_route=covered,

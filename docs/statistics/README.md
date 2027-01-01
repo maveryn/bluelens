@@ -1,5 +1,7 @@
 # How sensitive are the model comparisons?
 
+> This document covers v0.1.0. See the [v0.2.0 baseline comparison](../BASELINES.md) for revised grading and OpenHands results.
+
 The [published comparison](../../README.md#results) fixes 50 cases, 12 labs and one scored attempt per configuration and case. These counts are exact for that panel. The intervals below describe variation under different assumptions about case selection. They cannot measure how often a model would reproduce an answer on a second attempt.
 
 ## Strict passes
@@ -43,7 +45,7 @@ GPT-6.1 Sol also leads after removing the seven cases with revised judge ballots
 
 ## Reproduce
 
-Set `index` to the path of the [downloaded index](../../DATA.md#offline-verification). Python's standard library is sufficient. The pinned script uses seed 237 and nearest-rank percentiles.
+Set `index` to the path of the [downloaded index](../../DATA_v010.md#offline-verification). Python's standard library is sufficient. The pinned script uses seed 237 and nearest-rank percentiles.
 
 ```bash
 out=$(mktemp -d)

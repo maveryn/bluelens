@@ -1,5 +1,7 @@
 # Do the published judgments reproduce under a second review?
 
+> This document covers v0.1.0. See the [v0.2.0 baseline comparison](../BASELINES.md) for revised grading and OpenHands results.
+
 A blinded GPT-6.1 Sol review agreed with **88 of 100 published strict verdicts** (Cohen’s κ = 0.755). Agreement was lower on grounding than on other critical report criteria. All nine published passes challenged by the second reviewer involved grounding. The three proposed reversals in the other direction involved the scope or specificity of the requested handoff and findings.
 
 [Completed adjudication](ADJUDICATION.md) · [Agreement counts](agreement.json) · [Reviewed scores](totals.csv)

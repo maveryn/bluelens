@@ -2,7 +2,9 @@
 
 Each model received the same 72-hour view for a case. All investigations require a report. A queue adds an initial prioritization decision. The last column lists any required action after the report. The five starred cases include detailed tool traces, reports and grading decisions for the four GPT models.
 
-[Results](../README.md#results) · [Scoring](../evaluation/README.md) · [Interactive catalog](https://maveryn.github.io/bluelens/#tasks)
+[Results](../README.md#results) · [Scoring](../evaluation/README.md) · [Original interactive catalog, v0.1.0](https://maveryn.github.io/bluelens/#tasks)
+
+[Current assignments and rubric structure](https://huggingface.co/datasets/maveryn/bluelens-explorer/blob/v0.2.0/baselines/catalog.json) · [Detailed replays with revised grading](../DATA.md#detailed-replays)
 
 ## Lab configurations
 

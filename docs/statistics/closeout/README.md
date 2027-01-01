@@ -1,5 +1,7 @@
 # Where BlueLens investigations fail
 
+> This document covers v0.1.0. See the [v0.2.0 baseline comparison](../../BASELINES.md) for revised grading and OpenHands results.
+
 This analysis covers the 500 scored attempts in [BlueLens v0.1.0](../../../README.md). No investigator, grading session or live intervention was repeated. We inspected archived tool calls and ran the eight submitted I37 rules again on the existing held-out events.
 
 ## RQ1. What does the first failed check conceal?
@@ -59,4 +61,4 @@ Of 44 complete detection assignments satisfying every other critical requirement
 
 ## Reproduction
 
-Run `python3 scripts/verify.py` from the repository root to regenerate [stage counts](stages.csv) and the [joint analysis](summary.json). The script uses the public index and compact criterion categories. Findings about individual missed records, repeated criteria and event-level matches come from a separate review of private records. The public release supports independent inspection of [five example cases](../../../DATA.md#detailed-replays).
+Run `python3 scripts/verify_v010.py` from the repository root to regenerate [stage counts](stages.csv) and the [joint analysis](summary.json). The script uses the public index and compact criterion categories. Findings about individual missed records, repeated criteria and event-level matches come from a separate review of private records. The public release supports independent inspection of [five example cases](../../../DATA_v010.md#detailed-replays).

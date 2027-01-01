@@ -1,5 +1,7 @@
 # Why BlueLens investigations fail
 
+> This document covers v0.1.0. See the [v0.2.0 baseline comparison](BASELINES.md) for revised grading and OpenHands results.
+
 [Stage overlap, independent failure classification and event replay](statistics/closeout/README.md) · [Interactive analysis](https://maveryn.github.io/bluelens/#diagnostics) · [500 case outcomes](https://huggingface.co/datasets/maveryn/bluelens-explorer/resolve/7f847ff02031cf3a0196d92fce23808ca722300d/v4/outcomes.csv) · [Field definitions](https://huggingface.co/datasets/maveryn/bluelens-explorer/blob/7f847ff02031cf3a0196d92fce23808ca722300d/README.md) · [Recount script](../scripts/comparison/analyze.py)
 
 Each of ten model configurations attempted the same 50 investigations once. We counted **207 strict passes**, including **183 full solves**. Of the 293 unsuccessful attempts, 34 lacked a required submission. The other **259 failures (88%)** occurred despite submission of every required item.
@@ -108,6 +110,6 @@ The GPT configurations used medium reasoning and the six HF configurations used 
 
 ## Reproduction
 
-For the public recount, follow the [README](../README.md#verify-the-results). BlueLens v0.1.0 uses the frozen v4 explorer export. The [release identifiers](../DATA.md#release-identifiers) explain the internal grading label in the index.
+For the public recount, follow the [README](../README.md#verify-the-results). BlueLens v0.1.0 uses the frozen v4 explorer export. The [release identifiers](../DATA_v010.md#release-identifiers) explain the internal grading label in the index.
 
 The [joint analysis](statistics/closeout/README.md) uses the public criterion categories. [Paired comparisons and sensitivity checks](statistics/README.md) use the public outcomes alone.
