@@ -45,11 +45,11 @@ The public files contain solutions. Keep them separate from investigator inputs.
 
 | Case | What to inspect |
 |---|---|
-| [I30](https://maveryn.github.io/bluelens/#case/I30/sol/trace) | Trace an access decision through a change that preserves authorized monitoring. |
-| [I37](https://maveryn.github.io/bluelens/#case/I37/sol/checks) | Compare a submitted Sigma rule with its held-out confusion matrix. |
-| [I43](https://maveryn.github.io/bluelens/#case/I43/sol/brief) | Inspect a multi-customer queue and which alerts the investigator opened first. |
-| [I44](https://maveryn.github.io/bluelens/#case/I44/luna/checks) | Compare an initial grounding vote with the adjudicated decision. |
-| [I49](https://maveryn.github.io/bluelens/#case/I49/sol/trace) | Inspect recovery, continuity and rollback checks. |
+| [I30](https://huggingface.co/datasets/maveryn/bluelens-explorer/blob/v0.1.0/v4/I30.json) | Trace an access decision through a change that preserves authorized monitoring. |
+| [I37](https://huggingface.co/datasets/maveryn/bluelens-explorer/blob/v0.1.0/v4/I37.json) | Compare a submitted Sigma rule with its held-out confusion matrix. |
+| [I43](https://huggingface.co/datasets/maveryn/bluelens-explorer/blob/v0.1.0/v4/I43.json) | Inspect a multi-customer queue and which alerts the investigator opened first. |
+| [I44](https://huggingface.co/datasets/maveryn/bluelens-explorer/blob/v0.1.0/v4/I44.json) | Compare an initial grounding vote with the adjudicated decision. |
+| [I49](https://huggingface.co/datasets/maveryn/bluelens-explorer/blob/v0.1.0/v4/I49.json) | Inspect recovery, continuity and rollback checks. |
 
 Each example contains the assignment and four GPT runs with recorded calls, tool responses, reports, check decisions and trial outcomes. The verifier recomputes strict pass, full solve and first failed stage from the recorded checks for these 20 attempts. The public index supplies summary outcomes for the other 480.
 

@@ -19,7 +19,7 @@ GPT-6.1 Sol passed **38 of 50 investigations (76%)** with Codex. Among open-weig
 
 [![46 assigned alerts and 4 queues lead to 50 incident reports. 26 cases end there, 12 require a simulated response and 12 require a Sigma rule.](docs/assets/workflow.svg)](evaluation/README.md)
 
-The [paper draft](paper/main.pdf) and [project page](https://maveryn.github.io/bluelens/) describe the original [v0.1.0 study](DATA_v010.md). The results below use revised grading.
+The [project page](https://maveryn.github.io/bluelens/#results) presents the v0.2.0 results below. The [paper draft](paper/main.pdf) describes the original [v0.1.0 study](DATA_v010.md).
 
 ## Results
 
